@@ -83,6 +83,45 @@ h1{font-size:42px;background:linear-gradient(90deg,#4d7cff,#9b5cff,#ff5fa2,#ff9a
 .hb span{position:relative;flex:0 1 auto;min-width:0;text-align:center}
 #hm .hb.pl{height:min(8.8vh,72px);font-size:min(6vw,3.8vh,28px)}
 @media (max-aspect-ratio:1/1){.scene{background-position:22% center!important}}
+/* ===== SKIN COMMUN : jeu + menus ===== */
+body{background:#6652bd url(./bg.jpeg) center/cover no-repeat}
+@media (max-aspect-ratio:1/1){body{background-position:22% center}}
+.scr:not(#hm),#ovl{--fg:#4a2410;--cd:#fff3e0ee;--mu:#9a6a48;--sh:#3b165a55;--bd:#8a4a2a;--cg:linear-gradient(#fffaf0,#ffe5bd);--ov:#46206a4d;--sw:#b58a62}
+:root[data-theme=dark] .scr:not(#hm),:root[data-theme=dark] #ovl{--fg:#fff1d9;--cd:#3a2260ee;--mu:#cdb6ea;--bd:#1f0f3a;--cg:linear-gradient(#52327f,#36225e);--ov:#140832a6;--sw:#6c5a94}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scr:not(#hm),:root:not([data-theme=light]) #ovl{--fg:#fff1d9;--cd:#3a2260ee;--mu:#cdb6ea;--bd:#1f0f3a;--cg:linear-gradient(#52327f,#36225e);--ov:#140832a6;--sw:#6c5a94}}
+.scr:not(#hm)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ov);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#bg{opacity:.7}
+/* titres */
+.scr:not(#hm) h2,.cd h2{color:#fff4dc;font-size:34px;-webkit-text-stroke:9px #6a331a;paint-order:stroke fill;text-shadow:0 5px 0 #4a2010;letter-spacing:.01em;margin-bottom:4px}
+.cd h2{color:#ffe08a}
+/* boutons glossy */
+.scr:not(#hm) .b,#ovl .b{border-radius:26px;border:3px solid color-mix(in srgb,var(--a),#000 42%);position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--a),#fff 30%),var(--a) 50%,color-mix(in srgb,var(--a),#000 16%));box-shadow:inset 0 2px 0 #fff9,inset 0 -4px 0 #0002,0 5px 0 color-mix(in srgb,var(--a),#000 55%),0 10px 14px #2a104455}
+.scr:not(#hm) .b::before,#ovl .b::before{content:"";position:absolute;left:5%;right:5%;top:3px;height:38%;border-radius:999px;background:linear-gradient(#fff6,#fff0);pointer-events:none}
+.scr:not(#hm) .b:active,#ovl .b:active{transform:translateY(3px)}
+/* cartes */
+.sr,.stc{background:var(--cg);border:3px solid var(--bd);box-shadow:inset 0 2px 0 #fff8,0 4px 0 color-mix(in srgb,var(--bd),#000 30%),0 8px 12px var(--sh);color:var(--fg)}
+.sr{border-radius:20px}
+.stc{border-radius:18px;padding:4px 4px 5px}
+.stc small{color:var(--mu);letter-spacing:.1em;font-weight:900}
+.stc b{color:var(--fg);font-size:26px}
+.ib{background:linear-gradient(#ffd98a,#f7993c 60%,#e1802a);border:3px solid #8a4a1f;color:#fff;text-shadow:0 2px 0 #0004;box-shadow:inset 0 2px 0 #fff9,0 4px 0 #6b3512,0 8px 12px var(--sh)}
+.ib:active{transform:translateY(3px)}
+#ml{color:#fff4dc;font-size:22px;-webkit-text-stroke:7px #6a331a;paint-order:stroke fill;text-shadow:0 4px 0 #4a2010}
+#ob{color:var(--fg);font-size:15px;padding:5px 10px;border:3px solid var(--bd);border-radius:999px;background:linear-gradient(90deg,#5cc23e var(--p,0%),#fff3e0f0 0);box-shadow:0 4px 0 color-mix(in srgb,var(--bd),#000 30%),0 8px 12px var(--sh)}
+:root[data-theme=dark] #ob{background:linear-gradient(90deg,#4aa832 var(--p,0%),#3a2260f0 0);color:#fff1d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #ob{background:linear-gradient(90deg,#4aa832 var(--p,0%),#3a2260f0 0);color:#fff1d9}}
+/* réglages */
+.sw{background:var(--sw);border:3px solid var(--bd);box-sizing:border-box}
+.sw::after{top:2px;left:2px;width:20px;height:20px}
+.sw.on{background:#5cc23e}.sw.on::after{transform:translateX(26px)}
+.lb{background:linear-gradient(#7aa0ff,#4a74e0);border:3px solid #28489a;box-shadow:inset 0 2px 0 #fff8,0 3px 0 #1c3470}
+/* grille en bois */
+#board{box-sizing:border-box;background:linear-gradient(#b8763f,#94572b);border:4px solid #5a2f16;border-radius:24px;padding:8px;gap:3px;box-shadow:inset 0 3px 0 #ffffff55,inset 0 -4px 0 #0003,0 8px 0 #4a2410,0 16px 24px #2a104466}
+#board .c:not(.f):not(.g){background:#5d3219b0;box-shadow:inset 0 3px 3px #0005,0 1px 0 #ffffff33}
+#tray{background:#3a165a40;border:3px solid #ffffff3d;border-radius:26px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 2px 0 #ffffff33,0 8px 16px #2a104444;box-sizing:border-box}
+/* fin de partie */
+.cd{border:4px solid var(--bd);background:var(--cg);border-radius:30px;box-shadow:inset 0 3px 0 #fff8,0 8px 0 color-mix(in srgb,var(--bd),#000 30%),0 20px 40px #0006;color:var(--fg)}
+.cd .rec{color:#e1802a;-webkit-text-stroke:0}
 </style></head><body>
 <div id="bg"></div><canvas id="cv"></canvas><div id="bn"></div>
 <div id="hm" class="scr on"><div class="scene" style="background:url(./bg.jpeg) center/cover no-repeat"></div><div id="logo" style="display:none"></div><h1 class="ttl" aria-label="Capy Blocks"><span class="t1" data-t="Capy"><b>Capy</b></span><span class="t2" data-t="Blocks"><b>Blocks</b></span></h1>
